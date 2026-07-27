@@ -1,0 +1,32 @@
+/* 
+- Imports the SQLite adapter and generated Prisma Client.
+- Connects Prisma to prisma/dev.db.
+- Creates one reusable Prisma Client.
+- Prevents multiple clients during Next.js hot reloads.
+- Exports prisma, which we can use in database queries.
+
+Prisma Client is the interface through which our code talks to the database, 
+while the adapter handles the actual SQLite connection.
+
+*/
+
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaClient } from "@/generated/prisma/client";
+
+const adapter = new PrismaBetterSqlite3({
+  url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
+});
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
+
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    adapter,
+  });
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}

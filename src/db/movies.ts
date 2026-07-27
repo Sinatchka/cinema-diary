@@ -1,0 +1,17 @@
+import { prisma } from "@/db/prisma";
+
+export async function getMovies() {
+  return prisma.movie.findMany({
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
+
+export async function getMovieById(id: number) {
+  return prisma.movie.findUnique({
+    where: {
+      id,
+    },
+  });
+}

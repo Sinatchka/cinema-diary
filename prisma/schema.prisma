@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+// generate Typescript code based on the schema
+// and place it inside src/generated/prisma
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// what database system we use 
+datasource db {
+  provider = "sqlite"
+}
+
+model Movie {
+  id              Int         @id @default(autoincrement())
+  title           String
+  director        String?
+  cast            String?
+  releaseYear     Int?
+  durationMinutes Int?
+  mainGenre       MovieGenre?
+  secondaryGenre  String?
+  status          MovieStatus @default(WANT_TO_WATCH)
+  rating          Int?
+  notes           String?
+  posterPath      String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+enum MovieStatus {
+  WANT_TO_WATCH
+  WATCHING
+  WATCHED
+}
+
+enum MovieGenre {
+  ACTION
+  ADVENTURE
+  ANIMATION
+  COMEDY
+  CRIME
+  DOCUMENTARY
+  DRAMA
+  FAMILY
+  FANTASY
+  HISTORY
+  HORROR
+  MUSIC
+  MYSTERY
+  ROMANCE
+  SCIENCE_FICTION
+  TV_MOVIE
+  THRILLER
+  WAR
+  WESTERN
+}
