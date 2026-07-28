@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { Clock3, Film, Star } from "lucide-react";
-import type { Movie } from "@/generated/prisma/client";
+
+import type { Movie, MovieGenre } from "@/generated/prisma/client";
+
+type MovieWithGenres = Movie & {
+  genres: MovieGenre[];
+};
 
 type MovieCardProps = {
-  movie: Movie;
+  movie: MovieWithGenres;
 };
 
 const statusLabels = {
@@ -11,6 +16,13 @@ const statusLabels = {
   NOT_FINISHED: "Not finished",
   WATCHED: "Watched",
 };
+
+function formatGenre(genre: string) {
+  return genre
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
 
 export default function MovieCard({ movie }: MovieCardProps) {
   return (
@@ -32,12 +44,13 @@ export default function MovieCard({ movie }: MovieCardProps) {
         </div>
 
         <div className="p-5">
-          <div className="mt-4 flex items-center gap-1 text-[var(--accent)]">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex rounded-full border border-[#5d4827] bg-[#241d12] px-3 py-1 text-xs font-medium text-[var(--accent)]">
               {statusLabels[movie.status]}
             </span>
+
             {movie.timesWatched > 0 && (
-              <span className="text-sm font-medium">
+              <span className="text-sm font-medium text-[var(--text-secondary)]">
                 {movie.timesWatched === 1
                   ? "1 time"
                   : `${movie.timesWatched} times`}
@@ -59,6 +72,19 @@ export default function MovieCard({ movie }: MovieCardProps) {
               </span>
             )}
           </div>
+
+          {movie.genres.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {movie.genres.map((movieGenre) => (
+                <span
+                  key={movieGenre.genre}
+                  className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
+                >
+                  {formatGenre(movieGenre.genre)}
+                </span>
+              ))}
+            </div>
+          )}
 
           {movie.rating !== null && (
             <div className="mt-4 flex items-center gap-1 text-[var(--accent)]">

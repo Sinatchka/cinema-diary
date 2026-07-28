@@ -98,22 +98,22 @@ export default async function MovieDetailsPage({
               </div>
             )}
 
-            {movie.mainGenre && (
+            {movie.genres.length > 0 && (
               <div>
-                <dt className="text-sm text-[var(--text-secondary)]">
-                  Main genre
-                </dt>
-                <dd className="mt-1">{movie.mainGenre.replaceAll("_", " ")}</dd>
-              </div>
-            )}
+                <dt className="text-sm text-[var(--text-secondary)]">Genres</dt>
 
-            {movie.secondaryGenre && (
-              <div>
-                <dt className="text-sm text-[var(--text-secondary)]">
-                  Secondary genre
-                </dt>
-                <dd className="mt-1">
-                  {movie.secondaryGenre.replaceAll("_", " ")}
+                <dd className="mt-2 flex flex-wrap gap-2">
+                  {movie.genres.map((movieGenre) => (
+                    <span
+                      key={movieGenre.genre}
+                      className="rounded-full border border-[var(--border)] px-3 py-1 text-sm"
+                    >
+                      {movieGenre.genre
+                        .replaceAll("_", " ")
+                        .toLowerCase()
+                        .replace(/\b\w/g, (letter) => letter.toUpperCase())}
+                    </span>
+                  ))}
                 </dd>
               </div>
             )}
