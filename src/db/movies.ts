@@ -1,3 +1,4 @@
+//db query functions for movies
 import { prisma } from "@/db/prisma";
 
 export async function getMovies() {

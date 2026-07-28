@@ -17,6 +17,9 @@ const adapter = new PrismaBetterSqlite3({
   url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
 });
 
+// Create a single instance of Prisma Client to be used throughout the app
+// which avoids creating multiple instances during Next.js hot reloads in development.
+
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };

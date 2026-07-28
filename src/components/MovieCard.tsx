@@ -8,7 +8,7 @@ type MovieCardProps = {
 
 const statusLabels = {
   WANT_TO_WATCH: "Want to watch",
-  WATCHING: "Watching",
+  NOT_FINISHED: "Not finished",
   WATCHED: "Watched",
 };
 
@@ -25,16 +25,25 @@ export default function MovieCard({ movie }: MovieCardProps) {
             />
           ) : (
             <Film
-              size={42}
+              size={50}
               className="text-[var(--text-secondary)] transition group-hover:text-[var(--accent)]"
             />
           )}
         </div>
 
         <div className="p-5">
-          <span className="inline-flex rounded-full border border-[#5d4827] bg-[#241d12] px-3 py-1 text-xs font-medium text-[var(--accent)]">
-            {statusLabels[movie.status]}
-          </span>
+          <div className="mt-4 flex items-center gap-1 text-[var(--accent)]">
+            <span className="inline-flex rounded-full border border-[#5d4827] bg-[#241d12] px-3 py-1 text-xs font-medium text-[var(--accent)]">
+              {statusLabels[movie.status]}
+            </span>
+            {movie.timesWatched > 0 && (
+              <span className="text-sm font-medium">
+                {movie.timesWatched === 1
+                  ? "1 time"
+                  : `${movie.timesWatched} times`}
+              </span>
+            )}
+          </div>
 
           <h2 className="mt-4 line-clamp-2 text-xl font-semibold transition group-hover:text-[var(--accent)]">
             {movie.title}
@@ -53,7 +62,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
 
           {movie.rating !== null && (
             <div className="mt-4 flex items-center gap-1 text-[var(--accent)]">
-              <Star size={17} fill="currentColor" />
+              <Star size={15} fill="currentColor" />
               <span className="text-sm font-medium">{movie.rating}/5</span>
             </div>
           )}

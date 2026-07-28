@@ -23,23 +23,33 @@ model Movie {
   cast            String?
   releaseYear     Int?
   durationMinutes Int?
-  mainGenre       MovieGenre?
-  secondaryGenre  String?
   status          MovieStatus @default(WANT_TO_WATCH)
+  timesWatched    Int         @default(0)
   rating          Int?
   notes           String?
   posterPath      String?
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
+
+  genres MovieGenre[]
+}
+
+model MovieGenre {
+  movieId Int
+  genre   Genre
+
+  movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@id([movieId, genre])
 }
 
 enum MovieStatus {
   WANT_TO_WATCH
-  WATCHING
+  NOT_FINISHED
   WATCHED
 }
 
-enum MovieGenre {
+enum Genre {
   ACTION
   ADVENTURE
   ANIMATION

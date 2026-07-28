@@ -11,7 +11,7 @@ type MovieDetailsPageProps = {
 
 const statusLabels = {
   WANT_TO_WATCH: "Want to watch",
-  WATCHING: "Watching",
+  NOT_FINISHED: "Not finished",
   WATCHED: "Watched",
 };
 

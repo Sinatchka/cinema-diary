@@ -19,7 +19,7 @@ export default async function MoviesPage() {
           </h1>
 
           <p className="mt-3 text-[var(--text-secondary)]">
-            Every film has a story — and sometimes a memory attached to it.
+            Every film has a story and sometimes a memory attached to it.
           </p>
         </div>
 
