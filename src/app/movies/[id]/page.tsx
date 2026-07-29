@@ -1,9 +1,20 @@
 import Link from "next/link";
-import { ArrowLeft, Clock3, Film, Star } from "lucide-react";
 import { notFound } from "next/navigation";
-import { getMovieById } from "@/db/movies";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Clock3,
+  Film,
+  Pencil,
+  Star,
+  Trash2,
+} from "lucide-react";
 
-type MovieDetailsPageProps = {
+import { getMovieById } from "@/db/movies";
+import { formatGenre } from "@/utils/formatGenre";
+
+
+type MovieDetailPageProps = {
   params: Promise<{
     id: string;
   }>;
@@ -15,10 +26,11 @@ const statusLabels = {
   WATCHED: "Watched",
 };
 
-export default async function MovieDetailsPage({
+
+export default async function MovieDetailPage({
   params,
-}: MovieDetailsPageProps) {
-  const { id } = await params;
+}: MovieDetailPageProps) {
+  const { id } = await params; 
   const movieId = Number(id);
 
   if (!Number.isInteger(movieId)) {
@@ -32,104 +44,223 @@ export default async function MovieDetailsPage({
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-12">
+    <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-10 sm:py-12">
       <Link
         href="/movies"
-        className="mb-8 inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
+        className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
       >
         <ArrowLeft size={17} />
         Back to collection
       </Link>
 
-      <article className="grid overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] md:grid-cols-[320px_1fr]">
-        <div className="flex min-h-96 items-center justify-center bg-[var(--surface-light)]">
-          {movie.posterPath ? (
-            <img
-              src={movie.posterPath}
-              alt={`Poster for ${movie.title}`}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <Film size={64} className="text-[var(--text-secondary)]" />
-          )}
-        </div>
+      <article className="mt-8">
+        <header className="flex flex-col gap-6 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <span className="inline-flex rounded-full border border-[#5d4827] bg-[#241d12] px-3 py-1 text-xs font-medium text-[var(--accent)]">
+              {statusLabels[movie.status]}
+            </span>
 
-        <div className="p-7 sm:p-10">
-          <span className="inline-flex rounded-full border border-[#5d4827] bg-[#241d12] px-3 py-1 text-xs font-medium text-[var(--accent)]">
-            {statusLabels[movie.status]}
-          </span>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+              {movie.title}
+            </h1>
 
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-            {movie.title}
-          </h1>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[var(--text-secondary)]">
+              {movie.releaseYear !== null && (
+                <span className="flex items-center gap-2">
+                  <CalendarDays size={16} />
+                  {movie.releaseYear}
+                </span>
+              )}
 
-          <div className="mt-5 flex flex-wrap gap-4 text-sm text-[var(--text-secondary)]">
-            {movie.releaseYear !== null && <span>{movie.releaseYear}</span>}
+              {movie.durationMinutes !== null && (
+                <span className="flex items-center gap-2">
+                  <Clock3 size={16} />
+                  {movie.durationMinutes} minutes
+                </span>
+              )}
 
-            {movie.durationMinutes !== null && (
-              <span className="flex items-center gap-1">
-                <Clock3 size={16} />
-                {movie.durationMinutes} minutes
-              </span>
-            )}
+              {movie.rating !== null && (
+                <span className="flex items-center gap-2 text-[var(--accent)]">
+                  <Star size={16} fill="currentColor" />
+                  {movie.rating}/5
+                </span>
+              )}
 
-            {movie.rating !== null && (
-              <span className="flex items-center gap-1 text-[var(--accent)]">
-                <Star size={16} fill="currentColor" />
-                {movie.rating}/5
-              </span>
-            )}
+              {movie.timesWatched > 0 && (
+                <span>
+                  Watched{" "}
+                  {movie.timesWatched === 1
+                    ? "1 time"
+                    : `${movie.timesWatched} times`}
+                </span>
+              )}
+            </div>
           </div>
 
-          <dl className="mt-8 grid gap-5 border-t border-[var(--border)] pt-8 sm:grid-cols-2">
-            {movie.director && (
-              <div>
-                <dt className="text-sm text-[var(--text-secondary)]">
-                  Director
-                </dt>
-                <dd className="mt-1">{movie.director}</dd>
-              </div>
-            )}
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/movies/${movie.id}/edit`}
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)]"
+            >
+              <Pencil size={16} />
+              Edit
+            </Link>
 
-            {movie.cast && (
-              <div>
-                <dt className="text-sm text-[var(--text-secondary)]">Cast</dt>
-                <dd className="mt-1">{movie.cast}</dd>
-              </div>
-            )}
+            <button
+              type="button"
+              disabled
+              title="Delete functionality will be added later"
+              className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-red-900/60 bg-red-950/20 px-4 py-2.5 text-sm font-semibold text-red-400 opacity-60"
+            >
+              <Trash2 size={16} />
+              Delete
+            </button>
+          </div>
+        </header>
 
-            {movie.genres.length > 0 && (
-              <div>
-                <dt className="text-sm text-[var(--text-secondary)]">Genres</dt>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[280px_1fr] lg:gap-14">
+          <section>
+            <div className="flex aspect-[2/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-light)]">
+              {movie.posterPath ? (
+                <img
+                  src={movie.posterPath}
+                  alt={`Poster for ${movie.title}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <Film
+                  size={64}
+                  className="text-[var(--text-secondary)]"
+                />
+              )}
+            </div>
+          </section>
 
-                <dd className="mt-2 flex flex-wrap gap-2">
-                  {movie.genres.map((movieGenre) => (
-                    <span
-                      key={movieGenre.genre}
-                      className="rounded-full border border-[var(--border)] px-3 py-1 text-sm"
-                    >
-                      {movieGenre.genre
-                        .replaceAll("_", " ")
-                        .toLowerCase()
-                        .replace(/\b\w/g, (letter) => letter.toUpperCase())}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            )}
-          </dl>
-
-          {movie.notes && (
-            <section className="mt-8 border-t border-[var(--border)] pt-8">
-              <h2 className="text-lg font-semibold text-[var(--accent)]">
-                Personal notes
+          <div>
+            <section>
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                Movie information
               </h2>
 
-              <p className="mt-3 whitespace-pre-wrap leading-7 text-[var(--text-secondary)]">
-                {movie.notes}
-              </p>
+              <dl className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                {movie.director && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Director
+                    </dt>
+
+                    <dd className="text-[var(--text-primary)]">
+                      {movie.director}
+                    </dd>
+                  </div>
+                )}
+
+                {movie.cast && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Cast
+                    </dt>
+
+                    <dd className="leading-7 text-[var(--text-primary)]">
+                      {movie.cast}
+                    </dd>
+                  </div>
+                )}
+
+                {movie.genres.length > 0 && (
+                  <div className="grid gap-3 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Genres
+                    </dt>
+
+                    <dd className="flex flex-wrap gap-2">
+                      {movie.genres.map((movieGenre) => (
+                        <span
+                          key={movieGenre.genre}
+                          className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm text-[var(--text-primary)]"
+                        >
+                          {formatGenre(movieGenre.genre)}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+
+                {movie.releaseYear !== null && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Release year
+                    </dt>
+
+                    <dd className="text-[var(--text-primary)]">
+                      {movie.releaseYear}
+                    </dd>
+                  </div>
+                )}
+
+                {movie.durationMinutes !== null && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Duration
+                    </dt>
+
+                    <dd className="text-[var(--text-primary)]">
+                      {movie.durationMinutes} minutes
+                    </dd>
+                  </div>
+                )}
+
+                {movie.rating !== null && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      My Rating
+                    </dt>
+
+                    <dd className="flex items-center gap-2 text-[var(--accent)]">
+                      <Star size={16} fill="currentColor" />
+                      {movie.rating}/5
+                    </dd>
+                  </div>
+                )}
+
+                <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                  <dt className="text-sm text-[var(--text-secondary)]">
+                    Status
+                  </dt>
+
+                  <dd className="text-[var(--text-primary)]">
+                    {statusLabels[movie.status]}
+                  </dd>
+                </div>
+
+                {movie.timesWatched > 0 && (
+                  <div className="grid gap-2 py-5 sm:grid-cols-[160px_1fr]">
+                    <dt className="text-sm text-[var(--text-secondary)]">
+                      Times watched
+                    </dt>
+
+                    <dd className="text-[var(--text-primary)]">
+                      {movie.timesWatched}
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </section>
-          )}
+
+            {movie.notes && (
+              <section className="mt-10">
+                <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                  Personal notes
+                </h2>
+
+                <div className="mt-4 border-l-2 border-[var(--accent)] pl-5">
+                  <p className="whitespace-pre-wrap leading-8 text-[var(--text-secondary)]">
+                    {movie.notes}
+                  </p>
+                </div>
+              </section>
+            )}
+          </div>
         </div>
       </article>
     </main>
