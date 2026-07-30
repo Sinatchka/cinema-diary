@@ -7,12 +7,13 @@ import {
   Film,
   Pencil,
   Star,
-  Trash2,
 } from "lucide-react";
 
 import { getMovieById } from "@/db/movies";
 import { formatGenre } from "@/utils/formatGenre";
 
+import { deleteMovieAction } from "@/actions/movie-actions";
+import DeleteMovieButton from "@/components/DeleteMovieButton";
 
 type MovieDetailPageProps = {
   params: Promise<{
@@ -26,11 +27,10 @@ const statusLabels = {
   WATCHED: "Watched",
 };
 
-
 export default async function MovieDetailPage({
   params,
 }: MovieDetailPageProps) {
-  const { id } = await params; 
+  const { id } = await params;
   const movieId = Number(id);
 
   if (!Number.isInteger(movieId)) {
@@ -42,6 +42,12 @@ export default async function MovieDetailPage({
   if (!movie) {
     notFound();
   }
+
+  const deleteAction = deleteMovieAction.bind(null, movie.id);
+  /*
+    This turns: deleteMovieAction(movieId)  
+    into a new function where the ID is already fixed
+  */
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-10 sm:py-12">
@@ -106,15 +112,7 @@ export default async function MovieDetailPage({
               Edit
             </Link>
 
-            <button
-              type="button"
-              disabled
-              title="Delete functionality will be added later"
-              className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-red-900/60 bg-red-950/20 px-4 py-2.5 text-sm font-semibold text-red-400 opacity-60"
-            >
-              <Trash2 size={16} />
-              Delete
-            </button>
+            <DeleteMovieButton action={deleteAction} />
           </div>
         </header>
 
@@ -128,10 +126,7 @@ export default async function MovieDetailPage({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <Film
-                  size={64}
-                  className="text-[var(--text-secondary)]"
-                />
+                <Film size={64} className="text-[var(--text-secondary)]" />
               )}
             </div>
           </section>

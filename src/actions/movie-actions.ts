@@ -9,8 +9,6 @@ import type { MovieFormState } from "@/types/movie-form-state";
 
 import { validateMovieFormData } from "@/actions/movie-action-utils";
 
-
-
 /* `createMovieAction` recieves 2 args:
   - MovieFormState: the last returned form state
   - FormaData: the values submitted by the form */
@@ -18,14 +16,13 @@ export async function createMovieAction(
   _previousState: MovieFormState,
   // the "_": required by the func but currently not using it
   formData: FormData,
-): Promise<MovieFormState> { 
+): Promise<MovieFormState> {
+  const validationResult = validateMovieFormData(formData);
 
- const validationResult = validateMovieFormData(formData);
+  if (!validationResult.success) {
+    return validationResult.formState;
+  }
 
-if (!validationResult.success) {
-  return validationResult.formState;
-}
- 
   const movie = validationResult.data; //data validated
 
   const { genres, ...movieData } = movie;
@@ -52,7 +49,6 @@ if (!validationResult.success) {
   redirect("/movies");
 }
 
-
 export async function updateMovieAction(
   movieId: number,
   _previousState: MovieFormState,
@@ -69,7 +65,6 @@ export async function updateMovieAction(
   const { genres, ...movieData } = movie;
 
   try {
-    
     await prisma.movie.update({
       where: {
         id: movieId,
@@ -96,4 +91,20 @@ export async function updateMovieAction(
   revalidatePath(`/movies/${movieId}`);
 
   redirect(`/movies/${movieId}`);
+}
+
+export async function deleteMovieAction(movieId: number): Promise<void> {
+  try {
+    await prisma.movie.delete({
+      where: {
+        id: movieId,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to delete movie:", error);
+    return;
+  }
+
+  revalidatePath("/movies");
+  redirect("/movies");
 }
