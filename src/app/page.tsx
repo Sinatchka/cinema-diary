@@ -15,9 +15,12 @@ export default function HomePage() {
           Your personal screen diary
         </p>
 
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+        <Link
+          href="/"
+          className="text-5xl font-semibold tracking-tight transition hover:text-[var(--accent)] sm:text-6xl lg:text-7xl"
+        >
           Cinema Diary
-        </h1>
+        </Link>
 
         <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-[var(--text-secondary)] sm:text-lg">
           A quiet place for the films you watched, loved, remembered, or still

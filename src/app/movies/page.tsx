@@ -10,9 +10,12 @@ export default async function MoviesPage() {
     <main className="mx-auto min-h-screen w-full max-w-7xl px-6 py-12">
       <header className="mb-10 flex flex-col gap-6 border-b border-[var(--border)] pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-2 text-sm uppercase tracking-[0.25em] text-[var(--accent)]">
+          <Link
+            href="/"
+            className="mb-2 inline-block text-sm uppercase tracking-[0.25em] text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
+          >
             Cinema Diary
-          </p>
+          </Link>
 
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
             My Collection
@@ -34,7 +37,9 @@ export default async function MoviesPage() {
 
       {movies.length === 0 ? (
         <section className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-6 py-20 text-center">
-          <h2 className="text-xl font-medium">Your collection is still empty</h2>
+          <h2 className="text-xl font-medium">
+            Your collection is still empty
+          </h2>
 
           <p className="mx-auto mt-3 max-w-md text-[var(--text-secondary)]">
             Add the first film you watched or one you would like to see later.
