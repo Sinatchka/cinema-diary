@@ -29,7 +29,7 @@ export default function NewMoviePage() {
       </header>
 
       <div className="mt-10">
-        <MovieForm />
+        <MovieForm cancelHref="/movies"  />
       </div>
     </main>
   );

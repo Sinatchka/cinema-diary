@@ -49,6 +49,11 @@ export const movieSchema = z
 
     status: z.enum(MovieStatus),
 
+    timesWatched: z
+      .number()
+      .int("Times watched must be a whole number")
+      .min(0, "Times watched cannot be negative"),
+
     rating: z
       .number()
       .int("Rating must be a whole number")
@@ -87,6 +92,20 @@ export const movieSchema = z
         "Future movies can only be added with the status 'Want to Watch'",
       path: ["status"],
     },
-  );
+  )
+  .refine(
+  (movie) => {
+    if (movie.status === MovieStatus.WATCHED) {
+      return movie.timesWatched >= 1;
+    }
+
+    return movie.timesWatched === 0;
+  },
+  {
+    message:
+      "Watched movies need at least 1 watch, and other statuses must have 0.",
+    path: ["timesWatched"],
+  },
+);
 
 export type MovieFormValues = z.infer<typeof movieSchema>;

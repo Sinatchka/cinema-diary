@@ -11,6 +11,7 @@ export type MovieFormState = {
     durationMinutes?: string[];
     genres?: string[];
     status?: string[];
+    timesWatched?: string[];
     rating?: string[];
     notes?: string[];
     posterPath?: string[];
