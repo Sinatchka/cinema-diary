@@ -54,7 +54,19 @@ export function getRawMovieData(formData: FormData) {
 
 */
 
-export function validateMovieFormData(formData: FormData) {
+type ValidatedMovieData = z.infer<typeof movieSchema>;
+
+type ValidationResult =
+  | {
+      success: false;
+      formState: MovieFormState;
+    }
+  | {
+      success: true;
+      data: ValidatedMovieData;
+    };
+
+export function validateMovieFormData(formData: FormData): ValidationResult {
   const rawMovie = getRawMovieData(formData);
 
   const validationResult = movieSchema.safeParse(rawMovie);
@@ -74,14 +86,13 @@ export function validateMovieFormData(formData: FormData) {
     };
 
     return {
-      //use as const because sometimes typescript understands success: false too broadly as sucess:boolean
-      success: false as const,
+      success: false,
       formState,
     };
   }
 
   return {
-    success: true as const,
+    success: true,
     data: validationResult.data,
   };
 }
