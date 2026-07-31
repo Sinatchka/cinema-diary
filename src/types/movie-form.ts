@@ -1,7 +1,7 @@
 import { Genre, MovieStatus } from "@/generated/prisma/enums";
 import type { MovieFormState } from "@/types/movie-form-state";
 
-export type MovieFormAction = (
+type MovieFormAction = (
   previousState: MovieFormState,
   formData: FormData,
 ) => Promise<MovieFormState>;

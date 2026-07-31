@@ -42,6 +42,7 @@ export default async function EditMoviePage({ params }: EditMoviePageProps) {
   };
 
   const updateAction = updateMovieAction.bind(null, movie.id);
+  //bind film Id with the update action
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-6 py-10 sm:py-12">

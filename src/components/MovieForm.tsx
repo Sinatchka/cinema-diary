@@ -66,6 +66,7 @@ export default function MovieForm({
   pendingLabel = "Saving movie..",
   cancelHref,
 }: MovieFormProps) {
+  
   const [state, formAction] = useActionState(action, initialState);
 
   const [selectedGenres, setSelectedGenres] = useState<Genre[]>(
@@ -96,7 +97,7 @@ export default function MovieForm({
   function removeGenre(genre: Genre) {
     setSelectedGenres((currentGenres) =>
       currentGenres.filter((selectedGenre) => selectedGenre !== genre),
-    );
+    ); // filter creates new array and keeps only genres that are not equal to the genre we want
   }
 
   const availableGenres = Object.values(Genre).filter(

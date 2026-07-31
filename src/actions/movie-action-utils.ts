@@ -22,6 +22,7 @@ function optionalNumber(value: FormDataEntryValue | null) {
 }
 
 export function getRawMovieData(formData: FormData) {
+  //rawMovieData is the submitted form data before Zod validation
   const formValues = Object.fromEntries(formData);
 
   /* formData.get() returns first value found
