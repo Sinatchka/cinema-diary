@@ -83,6 +83,21 @@ export function validateMovieFormData(formData: FormData): ValidationResult {
     const formState: MovieFormState = {
       errors: flattenedErrors.fieldErrors,
       message: "Please correct the highlighted fields.",
+
+      values: {
+        title: String(formData.get("title") ?? ""),
+        director: String(formData.get("director") ?? ""),
+        cast: String(formData.get("cast") ?? ""),
+        releaseYear: String(formData.get("releaseYear") ?? ""),
+        durationMinutes: String(formData.get("durationMinutes") ?? ""),
+        status: String(formData.get("status") ?? ""),
+        timesWatched: String(formData.get("timesWatched") ?? ""),
+        rating: String(formData.get("rating") ?? ""),
+        notes: String(formData.get("notes") ?? ""),
+        posterPath: String(formData.get("posterPath") ?? ""),
+      },
+
+      submissionId: Date.now(),
     };
 
     return {

@@ -44,4 +44,9 @@ next-env.d.ts
 local.db
 local.db-shm
 local.db-wal
+/prisma/dev.db
+/prisma/dev.db-shm
+/prisma/dev.db-wal
+
 /src/generated/prisma
+

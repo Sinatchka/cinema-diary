@@ -66,7 +66,6 @@ export default function MovieForm({
   pendingLabel = "Saving movie..",
   cancelHref,
 }: MovieFormProps) {
-  
   const [state, formAction] = useActionState(action, initialState);
 
   const [selectedGenres, setSelectedGenres] = useState<Genre[]>(
@@ -106,6 +105,7 @@ export default function MovieForm({
 
   return (
     <form
+      key={state.submissionId ?? "initial"}
       action={formAction}
       className="space-y-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
     >
@@ -126,7 +126,7 @@ export default function MovieForm({
               name="title"
               type="text"
               required
-              defaultValue={initialValues?.title ?? ""}
+              defaultValue={state.values?.title ?? initialValues?.title ?? ""}
               placeholder="For example: Interstellar"
               aria-describedby="title-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -146,7 +146,9 @@ export default function MovieForm({
               id="director"
               name="director"
               type="text"
-              defaultValue={initialValues?.director ?? ""}
+              defaultValue={
+                state.values?.director ?? initialValues?.director ?? ""
+              }
               placeholder="Christopher Nolan"
               aria-describedby="director-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -166,7 +168,7 @@ export default function MovieForm({
               id="cast"
               name="cast"
               type="text"
-              defaultValue={initialValues?.cast ?? ""}
+              defaultValue={state.values?.cast ?? initialValues?.cast ?? ""}
               placeholder="Matthew McConaughey, Anne Hathaway"
               aria-describedby="cast-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -186,7 +188,9 @@ export default function MovieForm({
               name="releaseYear"
               type="number"
               min="1888"
-              defaultValue={initialValues?.releaseYear ?? ""}
+              defaultValue={
+                state.values?.releaseYear ?? initialValues?.releaseYear ?? ""
+              }
               placeholder="2014"
               aria-describedby="releaseYear-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -206,7 +210,11 @@ export default function MovieForm({
               name="durationMinutes"
               type="number"
               min="1"
-              defaultValue={initialValues?.durationMinutes ?? ""}
+              defaultValue={
+                state.values?.durationMinutes ??
+                initialValues?.durationMinutes ??
+                ""
+              }
               placeholder="169"
               aria-describedby="durationMinutes-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -307,7 +315,7 @@ export default function MovieForm({
               <FieldError errors={state.errors?.status} />
             </div>
           </div>
-          
+
           <div>
             {selectedStatus === MovieStatus.WATCHED && (
               <div>
@@ -320,7 +328,11 @@ export default function MovieForm({
                   name="timesWatched"
                   type="number"
                   min="1"
-                  defaultValue={initialValues?.timesWatched || 1}
+                  defaultValue={
+                    state.values?.timesWatched ??
+                    initialValues?.timesWatched ??
+                    1
+                  }
                   aria-describedby="timesWatched-error"
                   className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
                 />
@@ -340,7 +352,7 @@ export default function MovieForm({
             <select
               id="rating"
               name="rating"
-              defaultValue={initialValues?.rating ?? ""}
+              defaultValue={state.values?.rating ?? initialValues?.rating ?? ""}
               aria-describedby="rating-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition focus:border-[var(--accent)]"
             >
@@ -371,7 +383,9 @@ export default function MovieForm({
               id="posterPath"
               name="posterPath"
               type="url"
-              defaultValue={initialValues?.posterPath ?? ""}
+              defaultValue={
+                state.values?.posterPath ?? initialValues?.posterPath ?? ""
+              }
               placeholder="https://example.com/poster.jpg"
               aria-describedby="posterPath-error"
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"
@@ -390,7 +404,7 @@ export default function MovieForm({
               id="notes"
               name="notes"
               rows={6}
-              defaultValue={initialValues?.notes ?? ""}
+              defaultValue={state.values?.notes ?? initialValues?.notes ?? ""}
               placeholder="What did you think about the movie?"
               aria-describedby="notes-error"
               className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--surface-light)] px-4 py-3 outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]"

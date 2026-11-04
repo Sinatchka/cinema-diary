@@ -17,4 +17,18 @@ export type MovieFormState = {
     posterPath?: string[];
   };
   message?: string;
+  values?: {
+    title?: string;
+    director?: string;
+    cast?: string;
+    releaseYear?: string;
+    durationMinutes?: string;
+    status?: string;
+    timesWatched?: string;
+    rating?: string;
+    notes?: string;
+    posterPath?: string;
+  };
+
+  submissionId?: number;
 };
