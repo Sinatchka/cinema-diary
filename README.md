@@ -1,36 +1,168 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 Cinema Diary
+
+Cinema Diary is a personal movie collection app where users can keep track of movies they have watched, want to watch, or have not finished yet.
+
+I built this project to practice building a full-stack application with Next.js, working with a database, server-side form handling, validation, and reusable React components.
+
+## Features
+
+- Add movies to a personal collection
+- Edit and delete existing movies
+- Track movie status:
+  - Want to watch
+  - Not finished
+  - Watched
+- Select up to three genres per movie
+- Add director, cast, release year, and duration
+- Rate movies from 1 to 5 stars
+- Track how many times a movie has been watched
+- Add personal notes
+- Add a movie poster via URL
+- Server-side form validation
+- Validation errors are displayed next to the relevant fields
+- Form values are preserved when validation fails
+- Responsive interface for different screen sizes
+
+## Tech Stack
+
+- **Next.js**
+- **React**
+- **TypeScript**
+- **Tailwind CSS**
+- **Prisma**
+- **SQLite**
+- **Zod**
+- **better-sqlite3**
+- **Lucide React**
+
+## How It Works
+
+The application uses Next.js Server Actions for creating, updating, and deleting movies.
+
+Form data is validated on the server using Zod before it is written to the database.
+
+Prisma is used as the ORM and SQLite is used as the local database.
+
+Movies and genres have a relational structure, allowing each movie to have multiple genres while preventing duplicate genre assignments.
+
+## Screenshots
+
+## Home
+
+![Home page](./screenshots/home.png)
+src\screenshots\home.png
+
+### Movie Collection
+
+![Movie collection](./screenshots/collection.png)
+
+### Add a Movie
+
+![Add movie form](./screenshots/addMovie_1.png)
+![Add movie form](./screenshots/addMovie_2.png)
+
+### Movie Details
+
+![Movie details](./screenshots/movieDetail.png)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sinatchka/cinema-diary.git
+cd cinema-diary
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create the environment file
+
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="file:./prisma/dev.db"
+```
+
+### 4. Set up the database
+
+Apply the existing Prisma migrations:
+
+```bash
+npx prisma migrate dev
+```
+
+Generate the Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Commands
 
-## Learn More
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Starts the development server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Generates the Prisma Client and creates a production build.
 
-## Deploy on Vercel
+```bash
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Starts the production build.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+```
+
+Runs ESLint.
+
+## What I Practiced
+
+While building Cinema Diary, I worked with:
+
+- Next.js App Router
+- React components and state
+- TypeScript
+- Server Actions
+- Form handling
+- Server-side validation with Zod
+- Prisma ORM
+- SQLite databases
+- Database relations
+- CRUD operations
+- Responsive UI development
+- Error handling and user-friendly validation
+
+## Future Improvements
+
+Possible additions in the future:
+
+- Search and filtering
+- Sorting options
+- Poster/movie API integration
+- User accounts
+- Deployment with a hosted database

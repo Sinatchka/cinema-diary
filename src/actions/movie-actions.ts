@@ -77,8 +77,8 @@ export async function updateMovieAction(
           deleteMany: {},
           create: genres.map((genre) => ({
             genre,
-            //remove old genre links --> create the current selected genre links
-            //if none selected they stay the same
+            // Remove the old genre links and create the currently selected ones.
+            // If no genres are selected, the movie will have no genre links.
           })),
         },
       },

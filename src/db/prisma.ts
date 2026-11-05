@@ -1,6 +1,6 @@
 /* 
 - Imports the SQLite adapter and generated Prisma Client.
-- Connects Prisma to prisma/dev.db.
+- Connects Prisma to DATABASE_URL, with prisma/dev.db as the local fallback.
 - Creates one reusable Prisma Client.
 - Prevents multiple clients during Next.js hot reloads.
 - Exports prisma, which we can use in database queries.
