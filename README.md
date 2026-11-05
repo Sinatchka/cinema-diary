@@ -47,10 +47,9 @@ Movies and genres have a relational structure, allowing each movie to have multi
 
 ## Screenshots
 
-## Home
+### Home
 
 ![Home page](./screenshots/home.png)
-src\screenshots\home.png
 
 ### Movie Collection
 
